@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения, Мама! 💖</title>
+<style>
+  @import url('https://googleapis.com');
+
+  :root {
+    --bg-dark: #0d0612;
+    --neon-pink: #ff2e93;
+    --neon-soft: #ff77bc;
+    --glass-bg: rgba(255, 46, 147, 0.12);
+    --glass-border: rgba(255, 160, 210, 0.35);
+    --glass-highlight: rgba(255, 220, 240, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: #fff0f7;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Фоновые неоновые сферы для эффекта Liquid Glass */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 0;
+    animation: floatOrb 10s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .orb-1 {
+    width: 340px;
+    height: 340px;
+    background: #ff1e8a;
+    top: -60px;
+    left: -60px;
+    opacity: 0.55;
+  }
+  .orb-2 {
+    width: 380px;
+    height: 380px;
+    background: #b5179e;
+    bottom: -80px;
+    right: -60px;
+    opacity: 0.5;
+    animation-delay: -4s;
+  }
+  .orb-3 {
+    width: 240px;
+    height: 240px;
+    background: #ff70a6;
+    top: 45%;
+    left: 55%;
+    opacity: 0.35;
+    animation-delay: -2s;
+  }
+
+  @keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, -25px) scale(1.12); }
+  }
+
+  /* Контейнер слайдов */
+  .app-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 460px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Стеклянная карточка iOS 27 */
+  .glass-card {
+    width: 100%;
+    background: linear-gradient(145deg, rgba(255, 65, 160, 0.18), rgba(25, 10, 35, 0.55));
+    backdrop-filter: blur(26px) saturate(160%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    border-radius: 34px;
+    border: 1px solid var(--glass-border);
+    border-top: 1.5px solid var(--glass-highlight);
+    box-shadow:
+      0 25px 50px rgba(0, 0, 0, 0.6),
+      0 0 35px rgba(255, 46, 147, 0.22),
+      inset 0 1px 18px rgba(255, 180, 220, 0.2);
+    padding: 32px 26px;
+    text-align: center;
+    display: none;
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glass-card.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  h1 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #ffffff, #ff99cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(255, 46, 147, 0.4);
+  }
+
+  p {
+    font-size: 1.12rem;
+    line-height: 1.58;
+    color: #ffe6f2;
+    margin-bottom: 26px;
+  }
+
+  /* Капсульные кнопки Liquid Glass */
+  .liquid-btn {
+    position: relative;
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 180, 220, 0.55);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.8);
+    background: linear-gradient(135deg, rgba(255, 46, 147, 0.45), rgba(210, 30, 130, 0.25));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow:
+      0 8px 24px rgba(255, 46, 147, 0.35),
+      inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin-top: 10px;
+  }
+
+  .liquid-btn:hover {
+    transform: scale(1.035);
+    background: linear-gradient(135deg, rgba(255, 46, 147, 0.7), rgba(235, 50, 150, 0.45));
+    box-shadow:
+      0 12px 32px rgba(255, 46, 147, 0.65),
+      inset 0 2px 14px rgba(255, 255, 255, 0.5);
+  }
+
+  .liquid-btn:active {
+    transform: scale(0.97);
+  }
+
+  .liquid-btn.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 150, 200, 0.35);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+
+  .hidden-step {
+    display: none;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.9) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Всплывающее стеклянное окно галереи */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 4, 16, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+    opacity: 1;
+  }
+
+  .modal-glass {
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, rgba(255, 60, 155, 0.22), rgba(20, 8, 28, 0.8));
+    border-radius: 32px;
+    border: 1.5px solid rgba(255, 170, 215, 0.45);
+    box-shadow: 0 25px 60px rgba(255, 46, 147, 0.35);
+    padding: 24px;
+    text-align: center;
+  }
+
+  .modal-glass h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    color: #ffb8dc;
+  }
+
+  .photo-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .photo-grid img {
+    width: 100%;
+    border-radius: 22px;
+    border: 1.5px solid rgba(255, 180, 220, 0.4);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    object-fit: cover;
+    max-height: 340px;
+  }
+
+  /* Холст для салюта из сердечек */
+  #hearts-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Фоновые неоновые пятна -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Холст для салюта из сердец -->
+  <canvas id="hearts-canvas"></canvas>
+
+  <div class="app-container">
+
+    <!-- СЛАЙД 1 -->
+    <div class="glass-card active" id="slide-1">
+      <h1>Привет, мама! 🍫✨</h1>
+      <p>Не знаю, когда ты открыла этот сайт — наверное, как только съела <b>Merci</b> 😋</p>
+      <button class="liquid-btn" onclick="goToSlide(2)">Дальше →</button>
+    </div>
+
+    <!-- СЛАЙД 2 -->
+    <div class="glass-card" id="slide-2">
+      <h1>Сюрприз для тебя 💗</h1>
+      <p>Надеюсь, тебе очень понравилось, ведь я тебя поздравляю!</p>
+      <button class="liquid-btn" onclick="goToSlide(3)">Дальше →</button>
+    </div>
+
+    <!-- СЛАЙД 3 -->
+    <div class="glass-card" id="slide-3">
+      <h1>С Днём Рождения! 🎉</h1>
+      <p>Мама, поздравляю тебя с днём рождения! Спасибо тебе за твою заботу, тепло и поддержку в любой ситуации. Я хочу, чтобы ты всегда улыбалась, никогда не грустила и чтобы каждый твой день приносил только радость. Будь самой счастливой и здоровой!</p>
+      <button class="liquid-btn" onclick="goToSlide(4)">Дальше →</button>
+    </div>
+
+    <!-- СЛАЙД 4: Кнопки с фотографиями -->
+    <div class="glass-card" id="slide-4">
+      <h1>Немного любимых моментов ✨</h1>
+      <p>Нажимай на кнопки по очереди:</p>
+
+      <!-- Кнопка 1 -->
+      <button class="liquid-btn" onclick="openGallery(1)">То, что ты полюбила недавно 🐾</button>
+
+      <!-- Кнопка 2 (открывается после просмотра 1-й) -->
+      <button class="liquid-btn hidden-step" id="btn-step-2" onclick="openGallery(2)">То, что ты любила всю жизнь ❤️</button>
+
+      <!-- Кнопка 3 (открывается после просмотра 2-й) -->
+      <button class="liquid-btn hidden-step" id="btn-step-3" onclick="openGallery(3)">То, что ты любила всю жизнь и будешь любить 💖</button>
+
+      <!-- Финальная кнопка салюта (открывается после 3-й) -->
+      <button class="liquid-btn hidden-step" id="btn-final" onclick="goToSlide(5)" style="margin-top: 18px; border-color: #fff;">Запустить праздничный салют 🎆</button>
+    </div>
+
+    <!-- СЛАЙД 5: Финал и кнопка "С начала" -->
+    <div class="glass-card" id="slide-5">
+      <h1>Люблю тебя, мамочка! 💖</h1>
+      <p>Пусть этот день и весь год будут такими же яркими, тёплыми и волшебными, как ты сама!</p>
+      <button class="liquid-btn" onclick="launchHearts()">Ещё салют из сердечек 💗</button>
+      <button class="liquid-btn secondary" onclick="restartSite()">↺ С начала</button>
+    </div>
+
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ФОТОГРАФИЙ -->
+  <div class="modal-overlay" id="gallery-modal">
+    <div class="modal-glass">
+      <h2 id="modal-title">Фотографии</h2>
+      <div class="photo-grid" id="modal-photos"></div>
+      <button class="liquid-btn" id="modal-next-btn" onclick="closeGalleryAndUnlock()">Дальше →</button>
+    </div>
+  </div>
+
+<script>
+  // Настройки фотографий для каждой кнопки
+  // Положи картинки в одну папку с этим файлом и укажи их названия ниже:
+  const galleries = {
+    1: {
+      title: "То, что ты полюбила недавно 🐾",
+      photos: ["dog1.jpg", "dog2.jpg", "dog3.jpg"]
+    },
+    2: {
+      title: "То, что ты любила всю жизнь ❤️",
+      photos: ["family1.jpg", "family2.jpg", "family3.jpg"]
+    },
+    3: {
+      title: "То, что ты любила всю жизнь и будешь любить 💖",
+      photos: ["love1.jpg"]
+    }
+  };
+
+  let currentGalleryStep = 1;
+
+  function goToSlide(num) {
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.classList.remove('active');
+    });
+    setTimeout(() => {
+      const target = document.getElementById('slide-' + num);
+      target.classList.add('active');
+      if (num === 5) {
+        launchHearts();
+      }
+    }, 120);
+  }
+
+  function openGallery(step) {
+    currentGalleryStep = step;
+    const data = galleries[step];
